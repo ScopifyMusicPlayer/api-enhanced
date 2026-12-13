@@ -1,5 +1,5 @@
-import { banner, lyric } from '@neteasecloudmusicapienhanced/api'
-import type { Response } from '@neteasecloudmusicapienhanced/api'
+import { banner, lyric } from '@mf-creations/neteasecloudmusicapi'
+import type { Response } from '@mf-creations/neteasecloudmusicapi'
 import logger from '../util/logger.js'
 banner({ type: 0 }).then((res: Response) => {
   logger.info(res)

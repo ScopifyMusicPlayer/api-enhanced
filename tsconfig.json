@@ -14,7 +14,7 @@
     "paths": {
       "~/*": ["./*"],
       "@/*": ["./*"],
-      "@neteasecloudmusicapienhanced/api": ["./interface.d.ts"]
+      "@mf-creations/neteasecloudmusicapi": ["./interface.d.ts"]
     }
   },
   "exclude": ["node_modules"]

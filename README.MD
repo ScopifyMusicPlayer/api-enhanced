@@ -1,25 +1,19 @@
 <p align="center">
-  <img src="./public/static/neteaselogo.png" alt="网易云音乐 API Enhanced Logo" />
+  <img src="./public/static/neteaselogo.png" alt="NeteaseCloudMusicApi Logo" />
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api">
-    <img src="https://img.shields.io/npm/v/@neteasecloudmusicapienhanced/api?style=flat-square" alt="NPM Version" />
+  <a href="https://github.com/MFC-Creations/NeteaseCloudMusicApi/releases">
+    <img src="https://img.shields.io/github/v/release/MFC-Creations/NeteaseCloudMusicApi?style=flat-square" alt="GitHub Release" />
   </a>
-  <a href="https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api">
-    <img src="https://img.shields.io/npm/dm/@neteasecloudmusicapienhanced/api?style=flat-square" alt="NPM Downloads" />
+  <a href="https://github.com/MFC-Creations/NeteaseCloudMusicApi/actions/workflows/ci-check.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/MFC-Creations/NeteaseCloudMusicApi/ci-check.yml?branch=main&style=flat-square" alt="CI" />
   </a>
-  <a href="https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced">
-    <img src="https://img.shields.io/github/license/NeteaseCloudMusicApiEnhanced/api-enhanced?style=flat-square" alt="License" />
+  <a href="https://github.com/MFC-Creations/NeteaseCloudMusicApi/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/MFC-Creations/NeteaseCloudMusicApi?style=flat-square" alt="License" />
   </a>
   <a href="https://nodejs.org/">
-    <img src="https://img.shields.io/node/v/@neteasecloudmusicapienhanced/api?style=flat-square" alt="Node Version" />
-  </a>
-  <a href="https://hub.docker.com/r/moefurina/ncm-api">
-    <img src="https://img.shields.io/docker/v/moefurina/ncm-api?style=flat-square" alt="Docker Version" />
-  </a>
-  <a href="https://hub.docker.com/r/moefurina/ncm-api">
-    <img src="https://img.shields.io/docker/pulls/moefurina/ncm-api?style=flat-square" alt="Docker Pulls" />
+    <img src="https://img.shields.io/badge/node-%3E%3D22-brightgreen?style=flat-square&logo=node.js" alt="Node Version" />
   </a>
   <a href="https://www.typescriptlang.org/">
     <img src="https://img.shields.io/badge/TypeScript-Ready-blue?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -30,14 +24,14 @@
 
 ## 项目简介
 
-网易云音乐第三方 Node.js API, 支持丰富的音乐相关接口，适合自建服务、二次开发和多平台部署
+网易云音乐第三方 Node.js API, 支持丰富的音乐相关接口，适合自建服务、二次开发和多平台部署。当前仓库由 [MFC-Creations](https://github.com/MFC-Creations) 维护，默认分支为 `main`。
 
 > [!IMPORTANT]
 >
 > ## 注意
 >
 > - 本项目是自由项目, 不带任何担保, 在基于`MIT License`的许可下, 任何人都可以自由使用、修改和分发本项目的代码, 包括用于商业目的. 
-> - 该项目是个合作计划, 有很多人参与了此次贡献, 前往 [Contributors](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced/graphs/contributors) 页面查看所有贡献者
+> - 该项目是个合作计划, 有很多人参与了此次贡献, 前往 [Contributors](https://github.com/MFC-Creations/NeteaseCloudMusicApi/graphs/contributors) 页面查看所有贡献者
 > - 原作者项目 [Binaryify/NeteaseCloudMusicApi](https://github.com/binaryify/NeteaseCloudMusicApi) 并非完全停止维护, 你可以在 [NeteaseCloudMusicApi 的 NPMJS 页面](https://www.npmjs.com/package/NeteaseCloudMusicApi) 查看最新版本信息。   
 > - 感谢尊重和理解!
 
@@ -51,8 +45,8 @@
 ### 安装
 
 ```bash
-git clone https://github.com/neteasecloudmusicapienhanced/api-enhanced.git
-cd api-enhanced
+git clone https://github.com/MFC-Creations/NeteaseCloudMusicApi.git
+cd NeteaseCloudMusicApi
 pnpm i
 ```
 
@@ -69,60 +63,32 @@ set PORT=4000 && node app.js  # Windows
 
 ### 重要提示
 
-- 调用前请务必阅读文档的 [调用前须知](https://neteasecloudmusicapienhanced.js.org/#/?id=%e8%b0%83%e7%94%a8%e5%89%8d%e9%a1%bb%e7%9f%a5) 部分。
+- 调用前请务必阅读文档的 [调用前须知](https://docs-neteasecloudmusicapi.focalors.ltd/#/?id=%e8%b0%83%e7%94%a8%e5%89%8d%e9%a1%bb%e7%9f%a5) 部分。
 - 推荐将敏感信息（如 cookie）通过部署平台的环境变量进行配置。
 
 ## 在线体验与文档
 
-- [在线文档](https://neteasecloudmusicapienhanced.js.org/)
-- [NPM 包地址](https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api)
-- [Dockerhub 主页](https://hub.docker.com/r/moefurina/ncm-api)
+- [接口文档](https://docs-neteasecloudmusicapi.focalors.ltd/#/)
+- [当前仓库 Releases](https://github.com/MFC-Creations/NeteaseCloudMusicApi/releases)
+- [NPMJS 页面](https://www.npmjs.com/package/@mf-creations/neteasecloudmusicapi)
+- [DockerHub 页面](https://hub.docker.com/r/moefurina/neteasecloudmusicapi)
 
 ## 常见部署方式
 
-- 推荐参考[在线文档](https://neteasecloudmusicapienhanced.js.org/)
+- 推荐参考[部署文档](https://docs-neteasecloudmusicapi.focalors.ltd/#/?id=%e8%bf%90%e8%a1%8c)
 
 ## Docker 部署说明
 
-本项目支持通过 Docker 一键部署，无需手动安装 Node.js 或依赖。
-
-> 注意: 在 docker 中运行的时候, 由于使用了 request 来发请求, 所以会检查几个 proxy 相关的环境变量(如下所列), 这些环境变量 会影响到 request 的代理, 详情请参考[request 的文档](https://github.com/request/request#proxies), 如果这些环境变量 指向的代理不可用, 那么就会造成错误, 所以在使用 docker 的时候一定要注意这些环境变量. 不过, 要是你在 query 中加上了 proxy 参数, 那么环境变量会被覆盖, 就会用你通过 proxy 参数提供的代理了.
-
-request 相关的环境变量
-
-1. http_proxy
-2. https_proxy
-3. HTTP_PROXY
-4. HTTPS_PROXY
-5. no_proxy
-6. NO_PROXY
+使用当前仓库的源码构建镜像，无需在宿主机安装 Node.js 或依赖：
 
 ```shell
-docker pull moefurina/ncm-api:latest
-
-docker run -d -p 3000:3000 --name ncm-api moefurina/ncm-api:latest
-
-
-// 或者
-docker run -d -p 3000:3000 moefurina/ncm-api:latest
-
-// 去掉或者设置相关的环境变量
-
-docker run -d -p 3000:3000 --name ncm-api -e http_proxy= -e https_proxy= -e no_proxy= -e HTTP_PROXY= -e HTTPS_PROXY= -e NO_PROXY= moefurina/ncm-api:latest
-
-// 或者
-docker run -d -p 3000:3000 -e http_proxy= -e https_proxy= -e no_proxy= -e HTTP_PROXY= -e HTTPS_PROXY= -e NO_PROXY= moefurina/ncm-api:latest
+git clone https://github.com/MFC-Creations/NeteaseCloudMusicApi.git
+cd NeteaseCloudMusicApi
+docker build . -t netease-cloud-music-api
+docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 ```
 
-> 以下是自行 build docker 镜像方式
-
-```shell
-$ git clone https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced && cd api-enhanced
-
-$ sudo docker build . -t ncm-api
-
-$ sudo docker run -d -p 3000:3000 ncm-api
-```
+本仓库发布容器镜像后，也可使用 `ghcr.io/mfc-creations/neteasecloudmusicapi:latest`。发布前请使用上面的源码构建方式。请求代理通过接口的 `proxy` 参数配置。
 
 ## 3. 环境变量
 
@@ -141,12 +107,13 @@ $ sudo docker run -d -p 3000:3000 ncm-api
 
 ### 4. 更新镜像
 
-更新到最新版本：
+拉取当前仓库的最新代码并重新构建：
 
 ```bash
-docker pull moefurina/ncm-api:latest
+git pull --ff-only
+docker build . -t netease-cloud-music-api
 docker stop ncm-api && docker rm ncm-api
-docker run -d -p 3000:3000 moefurina/ncm-api:latest
+docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 ```
 
 ## Vercel 一键部署
@@ -155,27 +122,17 @@ docker run -d -p 3000:3000 moefurina/ncm-api:latest
 2. 在 Vercel 官网新建项目，导入 fork 的仓库
 3. 直接 Deploy
 
-## 腾讯云 Serverless 部署
-
-1. fork 本项目
-2. 在腾讯云 serverless 控制台新建 Web 应用，选择 Express 框架
-3. 代码仓库选择 fork 的项目，启动文件填写：
-   ```bash
-   #!/bin/bash
-   export PORT=9000
-   /var/lang/node16/bin/node app.js
-   ```
-4. 完成部署后，访问 API 网关的 URL 即可
-
 ## Node.js 方式调用
 
 支持直接在 Node.js 项目中引入和调用，返回 Promise：
+
+以下示例使用上游已发布的兼容 npm 包；运行本仓库代码时，可从克隆目录通过 `require('./main')` 引入。仓库归属变更不会转移 npm 包的发布权限。
 
 ```js
 const {
   login_cellphone,
   user_cloud,
-} = require('@neteasecloudmusicapienhanced/api')
+} = require('@mf-creations/neteasecloudmusicapi')
 async function main() {
   const result = await login_cellphone({ phone: '手机号', password: '密码' })
   console.log(result)
@@ -188,7 +145,7 @@ main()
 ## TypeScript 支持
 
 ```ts
-import { banner } from '@neteasecloudmusicapienhanced/api'
+import { banner } from '@mf-creations/neteasecloudmusicapi'
 banner({ type: 0 }).then((res) => console.log(res))
 ```
 
@@ -211,9 +168,16 @@ pnpm test
 - 欢迎提交 PR、Issue 参与维护
 - 要贡献新接口, 请参考[这篇文章](https://www.focalors.ltd/post/how-to-contribute-ncm-api)
 
+### 仓库发布配置
+
+- 容器镜像默认发布到当前仓库对应的 GHCR 地址，组织名和仓库名会转换为小写。
+- 如需同时发布到 Docker Hub，设置仓库变量 `DOCKERHUB_IMAGE`（例如 `组织名/镜像名`）以及 secrets `DOCKERHUB_USERNAME`、`DOCKERHUB_TOKEN`。
+
 ### 致谢
 
 原作者 [Binaryify/NeteaseCloudMusicApi](https://github.com/binaryify/NeteaseCloudMusicApi) 项目为本项目基础 (该项目在`npmjs`网站上仍持续维护, 但 github 仓库已不再更新)
+
+本仓库基于 [NeteaseCloudMusicApiEnhanced/api-enhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) 继续维护
 
 感谢大佬们为逆向eapi, weapi, xeapi等加密算法所做的贡献
 
@@ -242,12 +206,10 @@ pnpm test
 
 - [qier2222/YesPlayMusic](https://github.com/qier222/YesPlayMusic)
 
-- [MaigoLabs/amaoke.app](https://github.com/MaigoLabs/amaoke.app)
-
 - [Yueby/music-together](https://github.com/Yueby/music-together)
 
 - [chthollyphlie/folia-major](https://github.com/chthollyphile/folia-major)
 
 ## License
 
-[MIT License](https://github.com/MoeFurina/NeteaseCloudMusicApiEnhanced/blob/main/LICENSE)
+[MIT License](./LICENSE)
