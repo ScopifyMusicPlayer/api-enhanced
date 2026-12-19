@@ -312,19 +312,9 @@ async function constructServer(moduleDefs) {
     moduleDefs ||
     (await getModulesDefinitions(path.join(__dirname, 'module'), special))
 
-  /**
-   * Compatibility route aliases for renamed upstream modules.
-   */
-  const routeAliases = {
-    '/radio/fm/personal': ['/personal_fm'],
-    '/radio/fm/personal/mode': ['/personal/fm/mode'],
-    '/radio/fm/trash': ['/fm_trash'],
-  }
-
   for (const moduleDef of moduleDefinitions) {
     // Register the route.
-    const routes = [moduleDef.route, ...(routeAliases[moduleDef.route] || [])]
-    app.all(routes, async (req, res) => {
+    app.all(moduleDef.route, async (req, res) => {
       ;[req.query, req.body].forEach((item) => {
         // item may be undefined (some environments / middlewares).
         // Guard access to avoid "Cannot read properties of undefined (reading 'cookie')".
