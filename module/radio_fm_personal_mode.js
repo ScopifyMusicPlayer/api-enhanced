@@ -1,5 +1,6 @@
-// 私人FM - 模式选择
-const createOption = require('../../util/option.js')
+// 私人 FM 模式选择（POST /api/v1/radio/get）
+
+const createOption = require('../util/option.js')
 module.exports = (query, request) => {
   const data = {
     mode: query.mode,

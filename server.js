@@ -289,15 +289,20 @@ async function constructServer(moduleDefs) {
   /**
    * Cache
    */
-  app.use(cache('2 minutes', (_, res) => res.statusCode === 200))
+  app.use(
+    cache(
+      '2 minutes',
+      // checkToken 是一次性的，token 生成端点不能被响应缓存复用。
+      (req, res) =>
+        res.statusCode === 200 && !req.path.startsWith('/register/checktoken/'),
+    ),
+  )
 
   /**
    * Special Routers
    */
   const special = {
     'daily_signin.js': '/daily_signin',
-    'fm_trash.js': '/fm_trash',
-    'personal_fm.js': '/personal_fm',
   }
 
   /**
@@ -307,9 +312,19 @@ async function constructServer(moduleDefs) {
     moduleDefs ||
     (await getModulesDefinitions(path.join(__dirname, 'module'), special))
 
+  /**
+   * Compatibility route aliases for renamed upstream modules.
+   */
+  const routeAliases = {
+    '/radio/fm/personal': ['/personal_fm'],
+    '/radio/fm/personal/mode': ['/personal/fm/mode'],
+    '/radio/fm/trash': ['/fm_trash'],
+  }
+
   for (const moduleDef of moduleDefinitions) {
     // Register the route.
-    app.all(moduleDef.route, async (req, res) => {
+    const routes = [moduleDef.route, ...(routeAliases[moduleDef.route] || [])]
+    app.all(routes, async (req, res) => {
       ;[req.query, req.body].forEach((item) => {
         // item may be undefined (some environments / middlewares).
         // Guard access to avoid "Cannot read properties of undefined (reading 'cookie')".

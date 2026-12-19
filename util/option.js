@@ -1,6 +1,7 @@
 const { getCookieHeader, hasCookie } = require('./index')
+const { resolveMode } = require('./anticheat')
 
-const createOption = (query, crypto = '', checkToken = false) => {
+const createOption = (query, crypto = '', anticheat = 'none') => {
   const headerCookie = getCookieHeader(query.headers)
 
   return {
@@ -19,7 +20,9 @@ const createOption = (query, crypto = '', checkToken = false) => {
         : ['true', true].includes(query.randomCNIP),
     e_r: query.e_r || undefined,
     domain: query.domain || '',
-    checkToken: query.checkToken || checkToken,
+    // `anticheat` picks the token source; `checkToken` is only the fixed value.
+    anticheat: resolveMode(anticheat, query),
+    checkToken: query.checkToken || '',
     headers: query.headers || {},
     timeout: query.timeout || 0,
   }

@@ -9,6 +9,13 @@ const logger = require('../../util/logger.js')
 const createOption = require('../../util/option.js')
 const { generateDeviceId } = require('../../util/index')
 
+// 官方客户端用 Base64.URL_SAFE | NO_WRAP，但保留 padding。
+// 这里只替换 +/，不能去掉尾部的 =，否则服务端仍会返回 400。
+const toBase64Url = (wordArray) =>
+  CryptoJS.enc.Base64.stringify(wordArray)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+
 // function getRandomFromList(list) {
 //   return list[Math.floor(Math.random() * list.length)]
 // }
@@ -21,14 +28,13 @@ function cloudmusic_dll_encode_id(some_id) {
   }
   const wordArray = CryptoJS.enc.Utf8.parse(xoredString)
   const digest = CryptoJS.MD5(wordArray)
-  return CryptoJS.enc.Base64.stringify(digest)
+  return toBase64Url(digest)
 }
 
 module.exports = async (query, request) => {
   const deviceId = global.deviceId || generateDeviceId()
   logger.info(`Successfully registered anonimous token, deviceId: ${deviceId}`)
-  global.deviceId = deviceId
-  const encodedId = CryptoJS.enc.Base64.stringify(
+  const encodedId = toBase64Url(
     CryptoJS.enc.Utf8.parse(
       `${deviceId} ${cloudmusic_dll_encode_id(deviceId)}`,
     ),
@@ -39,7 +45,7 @@ module.exports = async (query, request) => {
   let result = await request(
     `/api/register/anonimous`,
     data,
-    createOption(query, 'xeapi'),
+    createOption(query, 'eapi'),
   )
   if (result.body.code === 200) {
     result = {

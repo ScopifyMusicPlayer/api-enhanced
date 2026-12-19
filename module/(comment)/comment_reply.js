@@ -12,6 +12,6 @@ module.exports = (query, request) => {
   return request(
     `/api/v1/resource/comments/reply`,
     data,
-    createOption(query, 'xeapi', 'v3'),
+    createOption(query, 'xeapi', 'android'),
   )
 }

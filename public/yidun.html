@@ -54,8 +54,8 @@
     <header class="site-header">
       <h1>🛡️ 易盾 Watchman 调试器</h1>
       <p class="sub">
-        直接调用易盾官方 Web SDK（tool.min.js）获取反作弊 token。
-        与 <code>module/register_checktoken_v2.js</code> 内部（jsdom 模拟同一套 SDK）逻辑一致，可用于对照验证。
+        直接调用易盾官方 Web SDK（tool.min.js）获取反作弊 token，
+        并与服务端 <code>/register/checktoken/web</code> 本地生成的 r=1 token 对照。
       </p>
     </header>
 
@@ -88,7 +88,7 @@
       <div class="row">
         <button id="btnGet" class="primary" disabled>获取 Token</button>
         <button id="btnCopy" disabled>复制</button>
-        <span class="hint">覆盖 /api/playlist/subscribe、/api/song/like、/api/user/follow 等接口</span>
+        <span class="hint">官方 SDK 的 web token；服务端 android token 对 eapi/weapi/xeapi 通用</span>
       </div>
       <pre id="tokenDisplay">（尚未获取）</pre>
     </div>
@@ -96,14 +96,27 @@
     <!-- 服务器端对照 -->
     <div class="block">
       <div class="flex sb">
-        <h3>③ 服务器端对照（/register/checktoken/v2）</h3>
+        <h3>③ 服务器端对照（/register/checktoken/web）</h3>
         <span id="srvTag" class="tag no">—</span>
       </div>
       <div class="row">
         <button id="btnSrv">获取服务器端 Token</button>
-        <span class="hint">node + jsdom 模拟同一套 SDK 的实时结果</span>
+        <span class="hint">服务端现场注册 d 后本地签名（r=1），不走 jsdom</span>
       </div>
       <pre id="srvDisplay">（尚未获取）</pre>
+    </div>
+
+    <!-- Android 渠道对照 -->
+    <div class="block">
+      <div class="flex sb">
+        <h3>④ 服务器端对照（/register/checktoken/android）</h3>
+        <span id="androidTag" class="tag no">—</span>
+      </div>
+      <div class="row">
+        <button id="btnAndroid">获取 Android Token</button>
+        <span class="hint">服务端注册 dt 后本地签名（r=5），eapi/weapi/xeapi 通用</span>
+      </div>
+      <pre id="androidDisplay">（尚未获取）</pre>
     </div>
 
     <footer class="site-footer">
@@ -187,24 +200,50 @@
       })
     }
 
-    // ③ 服务器端对照
+    // ③ 服务器端对照（web r=1）
     async function fetchServerToken() {
       setTag('srvTag', '获取中…', 'busy')
       $('btnSrv').disabled = true
       try {
         const res = await fetch(
-          location.origin + '/register/checktoken/v2?t=' + Date.now(),
+          location.origin + '/register/checktoken/web?t=' + Date.now(),
         )
         const data = await res.json()
-        $('srvDisplay').textContent = data.token
-          ? data.token
+        const token = data.checkToken || data.token
+        $('srvDisplay').textContent = token
+          ? JSON.stringify({ r: data.r, d: data.d, checkToken: token }, null, 2)
           : JSON.stringify(data, null, 2)
-        setTag('srvTag', data.token ? 'OK' : '失败', data.token ? 'ok' : 'no')
+        setTag('srvTag', token ? 'OK' : '失败', token ? 'ok' : 'no')
       } catch (e) {
         $('srvDisplay').textContent = JSON.stringify({ error: e.message }, null, 2)
         setTag('srvTag', e.message, 'no')
       }
       $('btnSrv').disabled = false
+    }
+
+    // ④ 服务器端对照（android r=5）
+    async function fetchAndroidToken() {
+      setTag('androidTag', '获取中…', 'busy')
+      $('btnAndroid').disabled = true
+      try {
+        const res = await fetch(
+          location.origin + '/register/checktoken/android?t=' + Date.now(),
+        )
+        const data = await res.json()
+        const token = data.checkToken || data.token
+        $('androidDisplay').textContent = token
+          ? JSON.stringify({ r: data.r, dt: data.dt, checkToken: token }, null, 2)
+          : JSON.stringify(data, null, 2)
+        setTag('androidTag', token ? 'OK' : '失败', token ? 'ok' : 'no')
+      } catch (e) {
+        $('androidDisplay').textContent = JSON.stringify(
+          { error: e.message },
+          null,
+          2,
+        )
+        setTag('androidTag', e.message, 'no')
+      }
+      $('btnAndroid').disabled = false
     }
 
     // 复制
@@ -223,6 +262,7 @@
     $('btnGet').onclick = getToken
     $('btnCopy').onclick = copyToken
     $('btnSrv').onclick = fetchServerToken
+    $('btnAndroid').onclick = fetchAndroidToken
 
     // 自动初始化
     initShield()

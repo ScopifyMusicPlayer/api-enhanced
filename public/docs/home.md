@@ -88,6 +88,7 @@ v4.29.9 加入了生成随机中国 IP 功能, 在请求时加上 `randomCNIP=tr
 5. 直接点`Continue`
 6. `PROJECT NAME`自己填,`FRAMEWORK PRESET` 选 `Other` 然后直接点 `Deploy` 接着等部署完成即可
 
+
 ## 可以使用代理
 
 在 query 参数中加上 proxy=your-proxy 即可让这一次的请求使用 proxy
@@ -163,6 +164,7 @@ docker run -d -p 3000:3000 --name ncm-api netease-cloud-music-api
 - 请求参数模式下, 解密结果可直接带到 `/api.html` 继续调试
 - 需要返回值加密时, 可传 `e_r=1`, `weapi` 和 `eapi` 都支持
 - 目前支持算法 有 `weapi`, `eapi`, `linuxapi`, `xeapi` 和 `neapi` (xeapi 是一种不加密的特殊算法, 主要用于调试加密前的原始请求参数; neapi 走独立的压缩加密通道, 配置由 `/register/neapikey` 自动获取与刷新)
+
 
 ## 接口文档
 
@@ -1651,6 +1653,7 @@ tags: 歌单标签
 
 - （可能存在）JSON 歌曲元数据
 
+
 ```
 {"t":0,"c":[{"tx":"作曲: "},{"tx":"柳重言","li":"http://p1.music.126.net/Icj0IcaOjH2ZZpyAM-QGoQ==/6665239487822533.jpg","or":"orpheus://nm/artist/home?id=228547&type=artist"}]}
 {"t":5403,"c":[{"tx":"编曲: "},{"tx":"Alex San","li":"http://p1.music.126.net/pSbvYkrzZ1RFKqoh-fA9AQ==/109951166352922615.jpg","or":"orpheus://nm/artist/home?id=28984845&type=artist"}]}
@@ -1666,6 +1669,7 @@ tags: 歌单标签
 - `or`：云音乐 app 内路径；例中作用即打开艺术家主页
 
 * 逐字歌词
+
 
 ```
 [16210,3460](16210,670,0)还(16880,410,0)没...
@@ -2546,9 +2550,27 @@ privilege:权限相关信息
 
 说明 : 私人 FM( 需要登录 )
 
-**接口地址 :** `/personal_fm`
+**接口地址 :** `/radio/fm/personal`
 
-**调用例子 :** `/personal_fm`
+**调用例子 :** `/radio/fm/personal`
+
+### 私人 FM - 喜欢/不喜欢
+
+说明: 调用此接口, 对私人 FM 当前歌曲标记喜欢/不喜欢
+
+**必选参数 :** `id`: 歌曲 id
+
+**可选参数 :** `like`: 布尔值, 默认 true
+
+`source`: 来源, 默认 `userfm`
+
+`alg`: 算法, 默认 `itembased`
+
+`time`: 时长, 默认 `3`
+
+**接口地址 :** `/radio/like/v1`
+
+**调用例子 :** `/radio/like/v1?id=347230`
 
 ### 签到
 
@@ -2581,18 +2603,6 @@ privilege:权限相关信息
 
 喜欢成功则返回数据的 code 为 200, 其余为失败
 
-### 喜欢音乐 - 新版
-
-说明: 调用此接口 , 传入音乐 id, 可喜欢该音乐
-
-**必选参数 :** `id`: 歌曲 id
-
-**可选参数 :** `like`: 布尔值 , 默认为 true 即喜欢 , 若传 false, 则取消喜欢
-
-**接口地址 :** `/like/v1`
-
-**调用例子 :** `/like/v1?id=347230`
-
 ### 喜欢音乐列表
 
 说明 : 调用此接口 , 传入用户 id, 可获取已喜欢音乐 id 列表(id 数组)
@@ -2609,9 +2619,9 @@ privilege:权限相关信息
 
 **必选参数 :** `id`: 歌曲 id
 
-**接口地址 :** `/fm_trash`
+**接口地址 :** `/radio/fm/trash`
 
-**调用例子 :** `/fm_trash?id=347230`
+**调用例子 :** `/radio/fm/trash?id=347230`
 
 ### 新碟上架
 
@@ -3073,6 +3083,7 @@ type : 地区
 - 适合 Vercel、Netlify 等有请求体限制的平台
 - 需要前端配合实现
 
+
 #### 客户端直传相关接口
 
 **获取上传凭证**
@@ -3119,12 +3130,14 @@ type : 地区
 - `artist`: 艺术家
 - `album`: 专辑名
 
+
 #### 客户端直传流程
 
 1. 客户端计算文件 MD5
 2. 调用 `/cloud/upload/token` 获取上传凭证
 3. 如果 `needUpload` 为 true,直接 PUT 文件到 `uploadUrl`
 4. 调用 `/cloud/upload/complete` 完成导入
+
 
 ### 云盘歌曲信息匹配纠正
 
@@ -4528,6 +4541,7 @@ ONLINE 已发布
   - `voiceFeeType: 0`：返回免费的声音
   - `voiceFeeType: 1`：返回收费的声音
 
+
 ### 播客声音详情
 
 说明: 获取播客里的声音详情
@@ -4878,7 +4892,7 @@ qrCodeStatus:20,detailReason:0 验证成功 qrCodeStatus:21,detailReason:0 二�
 
 `submode`: 当 mode 为 SCENE_RCMD 时传入 ( `EXERCISE`: 运动, `FOCUS`: 专注, `NIGHT_EMO`: 伤感, `SLEEP_HELP`: 助眠, `RELAX`: 放松, `CHEERFUL`: 欢快, `LYRICAL`: 抒情, `CURE`: 治愈, `SWEET`: 情歌, `RHYTHM_BLUES`: R&B, `RAINY`: 雨天, `GAMES`: 游戏, `RAP`: 说唱, `K_POP`: K-Pop, `ORIGINAL_MUSICIAL`: 宝藏原创, `ELECTRONIC`: 电音, `COMMUTE`: 出行, `TAKE_SHOWER`: 洗澡, `COFFEE_SHOP`: 咖啡馆, `ROCK`: 摇滚, `INSPIRATIONAL`: 励志, `CHINESE`: 华语, `ENGLISH`: 欧美, `YUEYU`: 粤语, `MANYAO`: 慢摇DJ, `JINGDIAN`: 经典, `LIGHT`: 轻音乐, `GUOFENG`: 国风, `FOLK`: 民谣, `ACG`: 二次元, `GUDIAN`: 古典, `JAZZ`: 爵士, `JAPANESE`: 日语, `GLOBAL`: 全球, `FRANCH`: 法语, `BLUE`: 蓝调, `DANCE`: 舞蹈, `LATIN`: 拉丁, `PUNK`: 放克, `COUNTRY`: 乡村乐, `MUSICAL`: 音乐剧, `YINGSHI`: 影视)
 
-**接口地址:** `/personal/fm/mode`
+**接口地址:** `/radio/fm/personal/mode`
 
 ### 获取专辑歌曲的音质
 
@@ -5650,8 +5664,12 @@ let data = encodeURIComponent(
 **必选参数 :**
 
 `id`: 歌曲 id
-`uid`: 用户 id
-`like`: 喜欢状态, true 表示喜欢, false 表示取消喜欢
+
+**可选参数 :**
+
+`uid`: 用户 id, 不传时服务端从 cookie 推导
+
+`like`: 喜欢状态, true 表示喜欢, false 表示取消喜欢, 默认 true
 
 **接口地址 :** `/song/like`
 
@@ -6115,7 +6133,9 @@ let data = encodeURIComponent(
 
 `drawCount`: 未知, 默认 `1`
 
-`checkToken`: 易盾反作弊 Token, 默认自动获取
+`anticheat`: 易盾 token 来源, 可选 `none`/`web`/`android`/`random`/`fixed`, 默认 `android`
+
+`checkToken`: 当 `anticheat=fixed` 时必填的 token
 
 **接口地址:** `/middle/play/do/lottery`
 
@@ -6340,6 +6360,79 @@ let data = encodeURIComponent(
 **接口地址 :** `/recommend/category/config`
 
 **调用例子 :** `/recommend/category/config?tags=10004,10015&categoryId=1000`
+
+### 热搜列表风格ID获取
+
+说明 : 调用此接口, 可获取热搜列表风格ID
+
+**接口地址 :** `/search/hot/ids`
+
+**调用例子 :** `/search/hot/ids`
+
+### 获取热搜列表风格ID对应的热搜内容
+
+说明 : 调用此接口, 可获取热搜列表风格ID对应的热搜内容
+
+**必选参数 :** `id`: 热搜列表风格ID, 可通过 `/search/hot/ids` 获取
+
+```
+已知ID列表:
+
+默认: 不填
+
+ACG榜: HOT_SEARCH_STYLE_ACG#@#
+
+古风榜: HOT_SEARCH_STYLE_TRADITION#@#
+
+说唱榜: HOT_SEARCH_STYLE_RAP#@#
+
+民谣榜: HOT_SEARCH_STYLE_FOLKSONG#@#
+
+摇滚榜: HOT_SEARCH_STYLE_ROCK#@#
+
+```
+
+**接口地址 :** `/search/hot/detail`
+
+**调用例子 :** `/search/hot/detail?id=HOT_SEARCH_STYLE_ACG#@#`
+
+### 易盾反作弊相关（anticheat）
+
+需要易盾 checkToken 的写接口会按 `anticheat` 参数选择 token 来源。非 `none` 时，服务会把 token 同时写入请求 body 的 `checkToken` 字段和请求头 `X-antiCheatToken`；`anticheat=none` 时两者都不出现。
+
+**可选值:**
+
+`none`: 不注入 token
+
+`web`: Web 渠道 r=1 token。现场注册 WM_DID（`d`）后本地生成，`d` 在进程内缓存 20 小时；会自动剥离 App 设备 cookie。web 在 xeapi 上按接口而异：`comment_add`/`comment_reply` 实测 250，`ad_get`/`share_resource` 等可过
+
+`android`: Android 渠道 r=5 token。现场注册 `dt` 后本地生成，`dt` 在进程内缓存 20 小时；eapi/weapi/xeapi 通用
+
+`random`: 稳定的 64 位 hex 占位串，只适合只校验非空的接口
+
+`fixed`: 强制使用 `checkToken` 参数指定的 token
+
+`none`: 不注入 token，仅建议作为显式 opt-out；写接口默认保留 `android` token，避免账号风控收紧后失效
+
+**调用例子:** `/comment/add?...&anticheat=android`
+
+**token 生成端点:**
+
+说明: 现场注册并返回当前渠道的 token，不需要登录 cookie
+
+**接口地址:** `/register/checktoken/web`
+
+**调用例子:** `/register/checktoken/web`
+
+返回 `{code, r:1, d, checkToken}`。
+
+**接口地址:** `/register/checktoken/android`
+
+**调用例子:** `/register/checktoken/android`
+
+返回 `{code, r:5, dt, checkToken}`。
+
+两个端点都支持 `?refresh=true` 强制重新注册。
 
 ## 离线访问此文档
 

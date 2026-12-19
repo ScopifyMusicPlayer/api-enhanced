@@ -4,6 +4,8 @@ export interface RequestBaseConfig {
   realIP?: string // IPv4/IPv6 filled in X-Real-IP
   proxy?: string // HTTP proxy
   randomCNIP?: boolean // Whether to use a random Chinese IP address filled in X-Real-IP
+  anticheat?: 'none' | 'web' | 'android' | 'random' | 'fixed' // Override the endpoint's check-token source
+  checkToken?: string // Fixed token; required when anticheat is 'fixed'
 }
 
 export interface MultiPageConfig {
@@ -769,10 +771,6 @@ export function event_forward(
   } & RequestBaseConfig,
 ): Promise<Response>
 
-export function fm_trash(
-  params: { id: string | number; time?: string | number } & RequestBaseConfig,
-): Promise<Response>
-
 export function follow(
   params: { t: SubAction; id: string | number } & RequestBaseConfig,
 ): Promise<Response>
@@ -967,8 +965,6 @@ export function mv_url(
   params: { id?: string | number; r?: string | number } & RequestBaseConfig,
 ): Promise<Response>
 
-export function personal_fm(params: RequestBaseConfig): Promise<Response>
-
 export function personalized(
   params: { limit?: string | number } & RequestBaseConfig,
 ): Promise<Response>
@@ -1098,11 +1094,11 @@ export function register_cellphone(
   } & RequestBaseConfig,
 ): Promise<Response>
 
-export function register_checktoken_v2(
+export function register_checktoken_android(
   params: { refresh?: boolean | string } & RequestBaseConfig,
 ): Promise<Response>
 
-export function register_checktoken_v3(
+export function register_checktoken_web(
   params: { refresh?: boolean | string } & RequestBaseConfig,
 ): Promise<Response>
 
@@ -2441,14 +2437,6 @@ export function music_first_listen_info(
   } & RequestBaseConfig,
 ): Promise<Response>
 
-export function personal_fm_mode(
-  params: {
-    mode: string
-    submode?: string
-    limit?: string | number
-  } & RequestBaseConfig,
-): Promise<Response>
-
 export function playlist_category_list(
   params: {
     cat?: string
@@ -2488,6 +2476,30 @@ export function playlist_privacy(
 export function playmode_song_vector(
   params: {
     ids: string
+  } & RequestBaseConfig,
+): Promise<Response>
+
+export function radio_fm_personal(params: RequestBaseConfig): Promise<Response>
+
+export function radio_fm_personal_mode(
+  params: {
+    mode: string
+    submode?: string
+    limit?: string | number
+  } & RequestBaseConfig,
+): Promise<Response>
+
+export function radio_fm_trash(
+  params: { id: string | number; time?: string | number } & RequestBaseConfig,
+): Promise<Response>
+
+export function radio_like_v1(
+  params: {
+    like?: 'true' | 'false' | boolean
+    id: string | number
+    alg?: string
+    time?: string | number
+    source?: string
   } & RequestBaseConfig,
 ): Promise<Response>
 

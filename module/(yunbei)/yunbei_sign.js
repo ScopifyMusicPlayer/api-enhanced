@@ -4,6 +4,6 @@ module.exports = (query, request) => {
   return request(
     `/api/pointmall/user/sign`,
     data,
-    createOption(query, 'xeapi', 'v3'),
+    createOption(query, 'xeapi', 'android'),
   )
 }

@@ -10,6 +10,6 @@ module.exports = (query, request) => {
   return request(
     `/api/share/friends/resource`,
     data,
-    createOption(query, 'xeapi', 'v3'),
+    createOption(query, 'xeapi', 'android'),
   )
 }

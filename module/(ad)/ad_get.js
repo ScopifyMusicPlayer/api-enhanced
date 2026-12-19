@@ -3,13 +3,26 @@
 const createOption = require('../../util/option.js')
 
 module.exports = async (query, request) => {
-  const data = {
-    type_ids: query.type_ids || '["400002_0"]',
+  const typeIds = query.type_ids || '["400002_0"]'
+  const source = query.source !== undefined ? Number(query.source) : 167
+  let adextjson
+  if (typeof query.adextjson === 'string') {
+    adextjson = query.adextjson
+  } else if (query.adextjson) {
+    adextjson = JSON.stringify(query.adextjson)
+  } else {
+    adextjson = JSON.stringify({
+      source: Number.isFinite(source) ? source : 167,
+    })
   }
 
-  const option = createOption(query, 'xeapi', 'v3')
+  const option = createOption(query, 'xeapi', 'android')
 
-  const res = await request(`/api/ad/get`, data, option)
+  const res = await request(
+    `/api/ad/get?type_ids=${encodeURIComponent(typeIds)}`,
+    { adextjson },
+    option,
+  )
   const raw = res.body
 
   // 提取广告中的 req_id

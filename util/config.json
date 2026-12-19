@@ -17,11 +17,9 @@
     "domain": "https://music.163.com",
     "clDomian": "https://clientlog.music.163.com",
     "clDomian3": "https://clientlog3.music.163.com",
-    "dunDomainV3": "https://ac.dun.163yun.com",
-    "dunStaticDomain": "https://acstatic-dun.126.net",
+    "dunDomain": "https://ac.dun.163.com",
     "encrypt": true,
     "encryptResponse": false,
-    "clientSign": "FC:34:97:DC:E7:20@@@453832335F384641365F424635335F303030315F303031425F343438425F344437335F313934382@@@@@@181abaa8795545d381c5839a5e4dad902f095f6d23692e552cd300c89e67cff8",
-    "checkToken": "9ca17ae2e6ffcda170e2e6eed1e540938ba486cc5f858a8bb7c15f938e9aadc240b5ee9bb4eb79f29000a9c52af0feaec3b92af1918aa6d07eb0e89daebb5a968f9ba6d44fa389f7d1ec6e8f98fa90e15fe9afee9e"
+    "clientSign": "18:C0:4D:B9:8F:FE@@@453832335F384641365F424635335F303030315F303031425F343434415F343643365F333638332@@@@@@6ff673ef74955b38bce2fa8562d95c976ed4758b1227c4e9ee345987cee17bc9"
   }
 }

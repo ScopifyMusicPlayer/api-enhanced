@@ -6,8 +6,8 @@
 // drawCount:
 // 默认 1
 //
-// checkToken:
-// 易盾反作弊 Token
+// anticheat:
+// 易盾 token 来源，默认 android
 
 const createOption = require('../util/option.js')
 
@@ -19,6 +19,6 @@ module.exports = (query, request) => {
   return request(
     `/api/middle/play/do/lottery`,
     data,
-    createOption(query, 'eapi', 'v2'),
+    createOption(query, 'eapi', 'android'),
   )
 }

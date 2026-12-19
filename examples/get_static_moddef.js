@@ -10,8 +10,6 @@ async function main() {
     path.join(__dirname, '..', 'module'),
     {
       'daily_signin.js': '/daily_signin',
-      'fm_trash.js': '/fm_trash',
-      'personal_fm.js': '/personal_fm',
     },
     false,
   )

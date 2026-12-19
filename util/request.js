@@ -21,19 +21,9 @@ const {
 const { URLSearchParams, URL } = require('url')
 const { APP_CONF } = require('./config.json')
 const { loadNeapiKey } = require('./neapiKey')
-const {
-  getToken: antiCheatTokenV2,
-} = require('../module/register_checktoken_v2')
-const {
-  getToken: antiCheatTokenV3,
-} = require('../module/register_checktoken_v3')
+const { getToken } = require('./anticheat')
 const registerNeapikey = require('../module/register_neapikey')
 
-// 预先读取匿名token并缓存
-const anonymous_token = fs.readFileSync(
-  path.resolve(tmpPath, './anonymous_token'),
-  'utf-8',
-)
 const xeapiPublicKeyPath = path.resolve(tmpPath, './xeapi_public_key')
 let xeapi_public_key = null
 const loadXeapiPublicKey = () => {
@@ -157,10 +147,25 @@ const chooseUserAgent = (crypto, uaType = 'pc') => {
   return (userAgentMap[crypto] && userAgentMap[crypto][uaType]) || ''
 }
 
+// 设备类 cookie 会让服务端按 App 渠道校验；r=1 token 必须配 web 渠道。
+const APP_DEVICE_COOKIE_KEYS = [
+  'deviceId',
+  'sDeviceId',
+  'os',
+  'osver',
+  'appver',
+  'versioncode',
+  'mobilename',
+  'buildver',
+  'resolution',
+  'screenType',
+  'brand',
+  'channel',
+]
+
 // cookie处理
-const processCookieObject = (cookie, crypto) => {
+const processCookieObject = (cookie, crypto, anticheat) => {
   const _ntes_nuid = CryptoJS.lib.WordArray.random(32).toString()
-  const os = osMap[cookie.os] || osMap['pc']
 
   const processedCookie = {
     ...cookie,
@@ -170,11 +175,17 @@ const processCookieObject = (cookie, crypto) => {
     _ntes_nnid: cookie._ntes_nnid || `${_ntes_nuid},${now().toString()}`,
     WNMCID: cookie.WNMCID || WNMCID,
     WEVNSM: cookie.WEVNSM || '1.0.0',
-    osver: cookie.osver || os.osver,
-    deviceId: cookie.deviceId || global.deviceId,
-    os: cookie.os || os.os,
-    channel: cookie.channel || os.channel,
-    appver: cookie.appver || os.appver,
+  }
+
+  if (anticheat === 'web') {
+    for (const key of APP_DEVICE_COOKIE_KEYS) delete processedCookie[key]
+  } else {
+    const os = osMap[cookie.os] || osMap['pc']
+    processedCookie.osver = cookie.osver || os.osver
+    processedCookie.deviceId = cookie.deviceId || global.deviceId
+    processedCookie.os = cookie.os || os.os
+    processedCookie.channel = cookie.channel || os.channel
+    processedCookie.appver = cookie.appver || os.appver
   }
 
   // 服务端下发条件为不带NMTID请求任意eapi加密方式接口
@@ -187,16 +198,14 @@ const processCookieObject = (cookie, crypto) => {
       '00O' + CryptoJS.lib.WordArray.random(19).toString()
   }
 
-  if (!processedCookie.MUSIC_U) {
-    processedCookie.MUSIC_A = processedCookie.MUSIC_A || anonymous_token
-  }
-
   return processedCookie
 }
 
 // header cookie生成
 const createHeaderCookie = (header) => {
-  const headerKeys = keys(header)
+  const headerKeys = keys(header).filter(
+    (key) => header[key] !== undefined && header[key] !== null,
+  )
   const cookieParts = new Array(headerKeys.length)
 
   for (let i = 0, len = headerKeys.length; i < len; i++) {
@@ -216,17 +225,8 @@ const generateRequestId = () => {
 }
 
 const createRequest = async (uri, data, options) => {
-  let token = ''
-  switch (options.checkToken) {
-    case 'v2':
-      // 每次实时获取反作弊 token，不缓存
-      token = await antiCheatTokenV2()
-      break
-    case 'v3':
-      // 每次实时获取反作弊 token，不缓存
-      token = await antiCheatTokenV3()
-      break
-  }
+  const mode = options.anticheat || 'none'
+  const token = await getToken(mode, options.checkToken)
 
   return new Promise((resolve, reject) => {
     // 变量声明和初始化
@@ -245,6 +245,15 @@ const createRequest = async (uri, data, options) => {
       headers['X-Forwarded-For'] = ip
     }
 
+    // 非 none 的 token 同时进 header 和 body；none 时把调用方自带的一并清掉。
+    if (token) {
+      headers['X-antiCheatToken'] = token
+    } else {
+      Object.keys(headers).forEach((name) => {
+        if (name.toLowerCase() === 'x-anticheattoken') delete headers[name]
+      })
+    }
+
     let cookie = hasCookie(options.cookie)
       ? options.cookie
       : getCookieHeader(options.headers)
@@ -254,7 +263,7 @@ const createRequest = async (uri, data, options) => {
     }
 
     if (typeof cookie === 'object') {
-      cookie = processCookieObject(cookie, crypto)
+      cookie = processCookieObject(cookie, crypto, mode)
       Object.keys(headers).forEach((name) => {
         if (name.toLowerCase() === 'cookie') delete headers[name]
       })
@@ -273,15 +282,14 @@ const createRequest = async (uri, data, options) => {
           ? data.e_r
           : ENCRYPT_RESPONSE,
     )
+    if (token) data.checkToken = token
+    else delete data.checkToken
     // 根据加密方式处理
     switch (crypto) {
       case 'weapi':
         headers['Referer'] = options.domain || DOMAIN
         headers['User-Agent'] = options.ua || chooseUserAgent('weapi')
         data.csrf_token = csrfToken
-        if (options.checkToken) {
-          headers['X-antiCheatToken'] = token
-        }
         encryptData = encrypt.weapi(data)
         url = (options.domain || DOMAIN) + '/weapi/' + uri.substr(5)
         break
@@ -320,9 +328,6 @@ const createRequest = async (uri, data, options) => {
         headers['x-sdeviceid'] = cookie.sDeviceId || cookie.deviceId
         headers['x-buildver'] = xeapiBuildver
         if (cookie.MUSIC_U) headers['x-music-u'] = cookie.MUSIC_U
-        if (options.checkToken) {
-          headers['X-antiCheatToken'] = token
-        }
         const xeapiCookie = {
           ...cookie,
           os: xeapiOs,
@@ -404,10 +409,12 @@ const createRequest = async (uri, data, options) => {
           requestId: generateRequestId(),
           // clientSign: APP_CONF.clientSign,
         }
+        if (mode === 'web') {
+          for (const key of APP_DEVICE_COOKIE_KEYS) delete header[key]
+        }
 
         if (cookie.MUSIC_U) header['MUSIC_U'] = cookie.MUSIC_U
         if (cookie.MUSIC_A) header['MUSIC_A'] = cookie.MUSIC_A
-        if (options.checkToken) header['X-antiCheatToken'] = token
         if (crypto === 'eapi' && cookie.NMTID) header['NMTID'] = cookie.NMTID
 
         headers['Cookie'] = createHeaderCookie({ ...cookie, ...header })

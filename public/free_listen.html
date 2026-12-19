@@ -83,7 +83,7 @@
             <h3>注册反作弊 Token</h3>
             <span id="s1tag" class="tag no">未开始</span>
           </div>
-          <p class="desc">调用易盾接口获取实时 token，广告接口需要此 token 才能正常响应</p>
+          <p class="desc">调用 /register/checktoken/android 注册 dt 并获取 r=5 token；请求层会自动注入广告接口</p>
           <pre id="s1pre">（尚未执行）</pre>
           <div class="row">
             <button id="step1" class="primary">① 注册 Token</button>
@@ -222,15 +222,17 @@
       setTag('s1tag', 'busy', '注册中…')
       setNum('s1num', false)
       try {
-        const res = await fetch(nocache(base + '/register/checktoken/v3?refresh=1'))
+        const res = await fetch(
+          nocache(base + '/register/checktoken/android?refresh=true'),
+        )
         const data = await res.json()
         $('s1pre').textContent = JSON.stringify(data, null, 2)
-        if (data.token) {
+        if (data.checkToken) {
           setTag('s1tag', 'ok', '已注册')
           setNum('s1num', true)
           $('step2').disabled = false
           $('step2b').disabled = false
-          return data.token
+          return data.checkToken
         }
         setTag('s1tag', 'no', '失败')
         return null
@@ -252,7 +254,10 @@
       setNum('s2num', false)
       $('s2info').style.display = 'none'
       try {
-        let url = base + '/ad/get' + (typeId ? '?type_ids=' + encodeURIComponent(typeId) : '')
+        let url =
+          base +
+          '/ad/get?anticheat=android' +
+          (typeId ? '&type_ids=' + encodeURIComponent(typeId) : '')
         const res = await fetch(nocache(url))
         const data = await res.json()
         $('s2pre').textContent = JSON.stringify(data, null, 2)
@@ -300,7 +305,9 @@
       setNum('s3num', false)
       $('s3info').style.display = 'none'
       try {
-        const res = await fetch(nocache(base + '/ad/listening/rights/gain'))
+        const res = await fetch(
+          nocache(base + '/ad/listening/rights/gain?anticheat=android'),
+        )
         const data = await res.json()
         $('s3pre').textContent = JSON.stringify(data, null, 2)
 

@@ -4,7 +4,7 @@ RUN apk add --no-cache tini
 
 ENV NODE_ENV=production
 
-RUN npm install -g pnpm@9
+RUN npm install -g pnpm@12
 
 USER node
 
